@@ -70,9 +70,28 @@ h1{font-size:clamp(40px,5.4vw,68px);line-height:1.25;letter-spacing:.01em}
 .pick button{min-height:46px;padding:0;border:0;border-radius:12px;background:none;font-size:17px}
 .pick button:hover{background:#ece6d8}
 .pick button[aria-pressed=true]{background:#ecd6a8;font-weight:700}
-.view{position:relative;height:clamp(260px,36vw,560px);overflow:hidden;background:#fbf1dc}
-.view img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.view figcaption{position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
+.view{position:relative;aspect-ratio:1600/568;max-width:1600px;margin:0 auto;overflow:hidden;background:#fbf1dc}
+.view .garden{position:absolute;inset:0;background:none}
+.view>img{width:100%;height:100%;object-fit:cover}
+.garden{overflow:hidden}
+/* 앱 배너와 같은 3:1, 세로 가운데 자르기 */
+.garden .world{position:absolute;left:0;right:0;top:50%;aspect-ratio:1600/568;transform:translateY(-50%);animation:g-in .5s ease-out both}
+.garden .world.leave{animation:g-out .45s ease-in both}
+@keyframes g-in{from{opacity:0}}@keyframes g-out{to{opacity:0}}
+.garden .node{position:absolute;inset:0;pointer-events:none}
+.garden img{position:absolute;max-width:none;user-select:none}
+.garden [data-id=air]>img{left:0;top:0;opacity:0}
+.critter{position:absolute;left:0;top:0;width:0;height:0;--u:.25;--flap:1}
+.butterfly img{width:calc(var(--u)*62px);height:calc(var(--u)*76px);left:0;top:calc(var(--u)*-46px);transform-origin:0 60%;transform:scaleX(var(--flap))}
+.butterfly img:nth-child(1){transform:scaleX(calc(var(--flap)*-1))}
+.butterfly img:nth-child(3){width:calc(var(--u)*15px);height:calc(var(--u)*56px);left:calc(var(--u)*-7.5px);top:calc(var(--u)*-32px);transform:none}
+.dragonfly img:nth-child(3){width:calc(var(--u)*92px);height:calc(var(--u)*37px);left:calc(var(--u)*-62px);top:calc(var(--u)*-18px)}
+.dragonfly img:nth-child(1),.dragonfly img:nth-child(2){width:calc(var(--u)*27px);height:calc(var(--u)*64px);left:calc(var(--u)*-9px);top:calc(var(--u)*-63px);transform-origin:65% 100%;transform:rotate(-10deg) scaleY(var(--flap))}
+.dragonfly img:nth-child(2){transform:rotate(-24deg) scaleY(calc(var(--flap)*-.62))}
+.fill{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:22px 16px 0}
+.fill button{min-height:46px;padding:0 20px;border:1px solid #c3b894;border-radius:99px;background:none;font-size:16px}
+.fill button:hover{background:#ece6d8}.fill button[aria-pressed=true]{background:var(--sage);border-color:var(--moss);font-weight:700}
+.view figcaption{pointer-events:none;position:absolute;inset:0;display:grid;place-content:center;justify-items:center}
 .view b{font-size:clamp(46px,7vw,92px);line-height:1.1;font-weight:400}
 .view i{font-style:normal;font-size:clamp(16px,1.6vw,20px);margin-top:10px}
 
@@ -115,7 +134,7 @@ nav .m{display:none}.logo{font-size:20px}
 .pick{grid-template-columns:repeat(6,minmax(0,1fr))}
 .sage .phone{order:2}
 }
-@media(max-width:560px){.view{height:200px}body{font-size:16px}.hero p,.lead{font-size:17px}.plans{grid-template-columns:minmax(0,1fr)}.safe dl div{grid-template-columns:minmax(0,1fr)}.phone{border-width:6px;border-radius:30px}.rule .line{width:100%}}
+@media(max-width:560px){.view b{font-size:34px}.view i{font-size:13px;margin-top:3px}.fill button{padding:0 15px;font-size:15px}body{font-size:16px}.hero p,.lead{font-size:17px}.plans{grid-template-columns:minmax(0,1fr)}.safe dl div{grid-template-columns:minmax(0,1fr)}.phone{border-width:6px;border-radius:30px}.rule .line{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -125,7 +144,7 @@ nav .m{display:none}.logo{font-size:20px}
 <div class="hero">
 <div><h1>평범한 하루에<br>낭만 한 조각</h1><p>매일 작은 낭만을 하나 만나고, 그날의 순간을 글과 사진으로 간직하는 일기 앱입니다.</p>
 <div class="go"><a class="pill" href="#today">오늘의 낭만 만나보기</a><span>Google Play 출시 준비 중</span></div></div>
-<div class="art"><div class="phone"><img src="assets/calendar.webp" width="780" height="1460" alt="일일낭만 달력 화면. 일기를 쓴 날은 색연필로 칠해지고 낭만을 실천한 날에는 붉은 체크가 있습니다."></div><img class="col" src="assets/collage.webp" width="703" height="641" alt="나뭇잎 사이 햇살과 구름을 담은 사진 두 장, 그 앞에 놓인 일기장"></div>
+<div class="art"><div class="phone"><img src="assets/calendar.webp" width="780" height="1460" alt="일일낭만 4월 달력 화면. 벚꽃 그림 아래로 실천한 날과 기록한 날이 표시되어 있다"></div><img class="col" src="assets/collage.webp" width="703" height="641" alt="나뭇잎 사이 햇살과 구름을 담은 사진 두 장, 그 앞에 놓인 일기장"></div>
 </div></div></header>
 <main>
 <section id="today"><div class="in today">
@@ -135,8 +154,8 @@ nav .m{display:none}.logo{font-size:20px}
 <div class="rule"><p id="say" aria-live="polite">실천했다면 낭만을 눌러 표시해 보세요.</p><button class="line" id="next" type="button">새로운 낭만 만나기</button></div></div>
 </div></section>
 
-<section class="months" style="padding-top:0"><div class="in"><h2>달마다 다른 계절이 달력에 피어나요</h2><p class="lead">열두 달의 풍경 위에 기록을 채워갑니다. 달을 눌러 미리 넘겨보세요.</p><div class="pick" id="pick" role="group" aria-label="달 고르기"></div></div>
-<figure class="view"><img id="scene" src="assets/month-12.webp" width="1600" height="568" alt=""><figcaption><b id="mon">12월</b><i id="flower">눈 덮인 가지와 붉은 열매</i></figcaption></figure></section>
+<section class="months" style="padding-top:0"><div class="in"><h2>달마다 다른 계절이 달력에 피어나요</h2><p class="lead">낭만을 실천한 날이 늘수록 밑그림에 색이 번지고 꽃이 차오릅니다. 한 달을 모두 채우면 하늘이 노을빛으로 물들어요.</p><div class="pick" id="pick" role="group" aria-label="달 고르기"></div></div>
+<figure class="view"><img id="scene" src="assets/month-04.webp" width="1600" height="568" alt=""><div id="garden" aria-hidden="true"></div><figcaption><b id="mon">4월</b><i id="flower">흩날리는 벚꽃</i></figcaption></figure><div class="fill" id="fill" role="group" aria-label="한 달 동안 실천한 정도"><button type="button" data-n="0">실천 전</button><button type="button" data-n="1">첫 낭만</button><button type="button" data-n="15">절반</button><button type="button" data-n="30">한 달 모두</button></div></section>
 
 <section id="diary"><div class="in pair">
 <div class="phone"><img loading="lazy" src="assets/diary.webp" width="780" height="1460" alt="일기 화면. 실천한 낭만에 붉은 줄이 그어져 있고 노트 줄 위에 쓴 일기와 사진 두 장이 있습니다."></div>
@@ -184,13 +203,27 @@ const mark=on=>{$('do').setAttribute('aria-pressed',on);$('say').textContent=on?
 $('do').onclick=()=>mark($('do').getAttribute('aria-pressed')!=='true');
 $('next').onclick=()=>{at=(at+1+Math.floor(Math.random()*(M.length-1)))%M.length;mark(false);$('cat').textContent=M[at][0];$('mission').textContent=M[at][1]};
 const F=['눈 덮인 솔가지','눈 속의 동백','노란 개나리','흩날리는 벚꽃','장미와 데이지','비를 머금은 수국','풀꽃과 초록 잎','햇살을 머금은 해바라기','바람에 흔들리는 코스모스','은행잎과 단풍','바람 부는 억새','눈 덮인 가지와 붉은 열매'];
-let want=0;
-const show=m=>{want=m;const src=`assets/month-${String(m).padStart(2,'0')}.webp`,n=new Image();[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===m));
-const put=()=>{if(want!==m)return;$('scene').src=src;$('scene').style.opacity=1;$('mon').textContent=m+'월';$('flower').textContent=F[m-1]};
-$('scene').style.opacity=.35;n.onload=n.onerror=put;n.src=src};
+// 월별 그림: 화면에 가까워지면 불러오고, 보일 때만 움직인다. 불러오지 못하면 멈춘 그림이 남는다
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,id=m=>String(m).padStart(2,'0');
+window.ART={};const got={},js=n=>got[n]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=`assets/monthly/${n}.js`;s.onload=ok;s.onerror=no;document.head.append(s)});
+let pack;const art=m=>Promise.all([id(m),...pack.scenes[id(m)].needs].map(js));
+let month=4,days=15,stage=null,seen=false,touched=false;
+const draw=()=>{if(still&&stage&&stage.scene){stage.calm=true;stage.render(60)}};
+const label=()=>{[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',i+1===month));[...$('fill').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===days));$('mon').textContent=month+'월';$('flower').textContent=F[month-1]};
+const fill=n=>{const was=days;days=n;label();if(!stage)return;stage.set(n,30,n===30&&was<30?'full':n>0&&was===0?'first':'');draw()};
+const show=m=>{month=m;label();if(!stage){$('scene').src=`assets/month-${id(m)}.webp`;return}art(m).then(()=>{if(month!==m)return;stage.jump(days,30);const ready=stage.load(id(m));stage.replay();stage.render(0);ready.then(draw)}).catch(()=>{delete got[id(m)]})};
 $('pick').innerHTML=F.map((_,i)=>`<button type="button" aria-pressed="false">${i+1}월</button>`).join('');
-[...$('pick').children].forEach((b,i)=>b.onclick=()=>show(i+1));
-show(new Date().getMonth()+1);
+[...$('pick').children].forEach((b,i)=>b.onclick=()=>{touched=true;show(i+1)});
+[...$('fill').children].forEach(b=>b.onclick=()=>{touched=true;fill(+b.dataset.n)});
+label();
+const start=async()=>{try{[pack]=await Promise.all([fetch('assets/monthly/pack.json').then(r=>r.json()),js('engine')]);await art(month);
+stage=new Garden.Stage($('garden'),pack,'assets/monthly/');if(!touched)days=still?15:0;stage.jump(days,30);label();await stage.load(id(month));$('scene').hidden=true;draw();if(still)return;
+let begun=false;requestAnimationFrame(function go(now){if(seen){stage.tick(now);if(!begun){begun=true;
+// 처음 보일 때 한 번, 밑그림에서 절반까지 차오르는 모습을 보여준다
+[[2600,1],[6200,15]].forEach(([ms,n])=>setTimeout(()=>touched||fill(n),ms))}}requestAnimationFrame(go)})}catch{$('fill').hidden=true}};
+const view=document.querySelector('.view');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();start()}},{rootMargin:'700px'}).observe(view);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.35}).observe(view);
 }
 </script>
 </body>
