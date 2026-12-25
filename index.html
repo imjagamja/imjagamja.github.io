@@ -202,7 +202,7 @@ let at=0;
 const mark=on=>{$('do').setAttribute('aria-pressed',on);$('say').textContent=on?'오늘의 낭만을 간직했어요.':'실천했다면 낭만을 눌러 표시해 보세요.'};
 $('do').onclick=()=>mark($('do').getAttribute('aria-pressed')!=='true');
 $('next').onclick=()=>{at=(at+1+Math.floor(Math.random()*(M.length-1)))%M.length;mark(false);$('cat').textContent=M[at][0];$('mission').textContent=M[at][1]};
-const F=['눈 덮인 솔가지','눈 속의 동백','노란 개나리','흩날리는 벚꽃','장미와 데이지','비를 머금은 수국','풀꽃과 초록 잎','햇살을 머금은 해바라기','바람에 흔들리는 코스모스','은행잎과 단풍','바람 부는 억새','눈 덮인 가지와 붉은 열매'];
+const F=['눈 덮인 솔가지','겨울 끝에 핀 동백','노란 개나리','흩날리는 벚꽃','장미와 데이지','비를 머금은 수국','풀꽃과 초록 잎','활짝 핀 해바라기','바람에 흔들리는 코스모스','은행잎과 단풍','늦가을 억새','상록수와 붉은 열매'];
 // 월별 그림: 화면에 가까워지면 불러오고, 보일 때만 움직인다. 불러오지 못하면 멈춘 그림이 남는다
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,id=m=>String(m).padStart(2,'0');
 window.ART={};const got={},js=n=>got[n]??=new Promise((ok,no)=>{const s=document.createElement('script');s.src=`assets/monthly/${n}.js`;s.onload=ok;s.onerror=no;document.head.append(s)});
